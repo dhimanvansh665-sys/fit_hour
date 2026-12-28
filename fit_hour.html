@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FITZONE GYM</title>
+<style>
+:root{--p:#2a5298;--bg:#0a0a0a;--card:#1a1a1a;--txt:#fff;--ok:#00c851;--err:#ff4444}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:var(--bg);color:var(--txt);line-height:1.5}
+nav{background:var(--p);padding:1rem 2rem;position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:.5rem 1rem;cursor:pointer;border-radius:4px}
+nav a:hover{background:rgba(255,255,255,.1)}
+.section{display:none;padding:2rem;max-width:1200px;margin:0 auto;min-height:90vh}
+.hero{background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920') center/cover;height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hero h1{font-size:3rem;margin-bottom:1rem}
+.btn{padding:.8rem 2rem;background:var(--p);color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:1rem;margin:.5rem;transition:.3s}
+.btn:hover{opacity:.9}
+.btn-o{background:transparent;border:2px solid #fff}
+.form-c{max-width:500px;margin:2rem auto;background:var(--card);padding:2rem;border-radius:10px}
+.fg{margin-bottom:1rem}
+label{display:block;margin-bottom:.3rem;color:#aaa;font-size:.9rem}
+input,select,textarea{width:100%;padding:.7rem;background:#2a2a2a;border:1px solid #333;color:#fff;border-radius:4px}
+input:focus,select:focus{outline:none;border-color:var(--p)}
+.err{color:var(--err);font-size:.8rem;margin-top:.2rem}
+.ok{color:var(--ok);text-align:center;padding:1rem;background:rgba(0,200,81,.1);border-radius:5px;margin-top:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin:2rem 0}
+.card{background:var(--card);border-radius:8px;overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-5px)}
+.card img{width:100%;height:180px;object-fit:cover}
+.card-c{padding:1.5rem}
+.card h3{color:var(--p);margin-bottom:.5rem}
+.price{font-size:1.8rem;color:var(--ok);font-weight:bold;margin:.5rem 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:2rem}
+.stat{background:var(--card);padding:1.5rem;border-radius:8px;text-align:center;border-left:4px solid var(--p)}
+.stat h4{color:#aaa;font-size:.8rem}
+.stat .v{font-size:1.5rem;font-weight:bold;margin-top:.5rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:8px;overflow:hidden;margin-top:1rem}
+th,td{padding:.8rem;text-align:left;border-bottom:1px solid #333}
+th{background:var(--p)}
+.paid{color:var(--ok)}.pend{color:#ffbb33}
+.receipt{background:#fff;color:#000;padding:2rem;border-radius:8px;max-width:700px;margin:2rem auto}
+.r-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #ddd}
+.r-head{text-align:center;border-bottom:3px solid var(--p);padding-bottom:1rem;margin-bottom:1rem}
+.qr{text-align:center;padding:1.5rem;background:#f5f5f5;border-radius:8px;margin:1rem 0}
+.pm{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1rem 0}
+.pm div{padding:1rem;border:2px solid #333;border-radius:8px;text-align:center;cursor:pointer}
+.pm div.sel{border-color:var(--p);background:rgba(42,82,152,.18)}
+@media(max-width:760px){nav{padding:.8rem;gap:.5rem}#navLinks{display:flex;flex-wrap:wrap;justify-content:center}nav a{padding:.4rem .55rem;font-size:.9rem}.section{padding:1rem}}
+@media print{body{background:#fff}.section{display:none!important}#receipt{display:block!important;padding:0}.receipt{margin:0;max-width:none}.receipt+div{display:none!important}nav{display:none!important}}
+@media(max-width:600px){.hero h1{font-size:2rem}.pm{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+ 
+<nav>
+  <a onclick="showSection('home')" style="font-size:1.5rem;font-weight:bold">FITZONE GYM</a>
+  <div id="navLinks">
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('about')">About</a>
+    <a onclick="showSection('membership')">Membership</a>
+    <a onclick="showSection('machines')">Machines</a>
+    <a onclick="showSection('cardio')">Cardio</a>
+    <a onclick="showSection('workout')">Workout</a>
+    <a onclick="showSection('contact')">Contact</a>
+    <a onclick="showSection('signup')" id="navSignup">Signup</a>
+    <a onclick="showSection('login')" id="navLogin">Login</a>
+    <a onclick="showSection('dashboard')" id="navDashboard" style="display:none">Dashboard</a>
+    <a onclick="showSection('admin')" id="navAdmin" style="display:none">Admin</a>
+    <a onclick="logout()" id="navLogout" style="display:none">Logout</a>
+  </div>
+</nav>
+ 
+<section id="home" class="section" style="display:block;max-width:100%;padding:0">
+  <div class="hero">
+    <h1>Build Your Body.<br>Build Your Confidence.</h1>
+    <p>Transform your life with FITZONE GYM</p>
+    <div><button class="btn" onclick="showSection('signup')">Join Now</button><button class="btn btn-o" onclick="showSection('login')">Login</button></div>
+  </div>
+</section>
+ 
+<section id="about" class="section">
+  <h2 style="color:var(--p);margin-bottom:1rem">About FITZONE GYM</h2>
+  <p>We provide world-class fitness facilities with modern equipment and expert guidance to help you transform your life.</p>
+  <ul style="margin:1rem 0 1rem 2rem"><li>24/7 Access</li><li>Modern Equipment</li><li>Certified Trainers</li><li>Group Classes</li></ul>
+</section>
+ 
+<!-- SIGNUP SECTION -->
+<section id="signup" class="section">
+  <div class="form-c">
+    <h2 style="text-align:center;color:var(--p);margin-bottom:1rem">Create Account</h2>
+    <form id="signupForm">
+      <div class="fg"><label>Full Name *</label><input type="text" id="sName" required></div>
+      <div class="fg"><label>Email *</label><input type="email" id="sEmail" required><div class="err" id="eEmail"></div></div>
+      <div class="fg"><label>Mobile Number *</label><input type="tel" id="sMobile" required placeholder="10 digits"><div class="err" id="eMobile"></div></div>
+      <div class="fg"><label>Date of Birth *</label><input type="date" id="sDob" required></div>
+      <div class="fg"><label>Gender *</label><select id="sGender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+      <div class="fg"><label>Address *</label><textarea id="sAddress" rows="2" required></textarea></div>
+      <div class="fg"><label>City *</label><input type="text" id="sCity" required></div>
+      <div class="fg"><label>Password *</label><input type="password" id="sPass" required><div class="err" id="ePass"></div></div>
+      <div class="fg"><label>Confirm Password *</label><input type="password" id="sCPass" required><div class="err" id="eCPass"></div></div>
+      <div class="fg"><label>Emergency Contact *</label><input type="tel" id="sEmerg" required placeholder="10 digits"></div>
+      <div class="fg"><label>Membership Plan *</label>
+        <select id="sPlan" required>
+          <option value="">Select Plan</option>
+          <option value="1 Month - ?599">1 Month - ?599</option>
+          <option value="3 Months - ?1499">3 Months - ?1499</option>
+          <option value="6 Months - ?2499">6 Months - ?2499</option>
+          <option value="12 Months - ?4499">12 Months - ?4499</option>
+        </select>
+      </div>
+      <button type="submit" class="btn" style="width:100%">Create Account</button>
+      <div class="ok" id="sOk" style="display:none">Registration Successful! Redirecting to login...</div>
+    </form>
+  </div>
+</section>
+ 
+<!-- LOGIN SECTION -->
+<section id="login" class="section">
+  <div class="form-c">
+    <h2 style="text-align:center;color:var(--p);margin-bottom:1rem">Login</h2>
+    <form id="loginForm">
+      <div class="fg"><label>Email *</label><input type="email" id="lEmail" required></div>
+      <div class="fg"><label>Password *</label><input type="password" id="lPass" required></div>
+      <div class="fg"><label style="display:flex;align-items:center;gap:.5rem;cursor:pointer"><input type="checkbox" id="lRem" style="width:auto"> Remember Me</label></div>
+      <button type="submit" class="btn" style="width:100%">Login</button>
+      <div class="err" id="lErr" style="text-align:center;margin-top:1rem"></div>
+    </form>
+  </div>
+</section>
+ 
+<!-- DASHBOARD SECTION -->
+<section id="dashboard" class="section">
+  <div style="background:var(--p);padding:2rem;border-radius:8px;margin-bottom:2rem">
+    <h2>Welcome, <span id="dName">Member</span>!</h2>
+  </div>
+  <div class="stats">
+    <div class="stat"><h4>Member ID</h4><div class="v" id="dId">-</div></div>
+    <div class="stat"><h4>Plan</h4><div class="v" id="dPlan" style="font-size:1rem">-</div></div>
+    <div class="stat"><h4>Status</h4><div class="v" id="dStat">-</div></div>
+    <div class="stat"><h4>Days Left</h4><div class="v" id="dDays">-</div></div>
+  </div>
+  <div class="grid" style="background:var(--card);padding:1.5rem;border-radius:8px">
+    <div><label>Name</label><div id="dFull">-</div></div>
+    <div><label>Email</label><div id="dEmail">-</div></div>
+    <div><label>Mobile</label><div id="dMobile">-</div></div>
+    <div><label>Amount</label><div id="dAmt">-</div></div>
+    <div><label>Payment ID</label><div id="dPayId">-</div></div>
+    <div><label>Start Date</label><div id="dStart">-</div></div>
+    <div><label>Expiry Date</label><div id="dExp">-</div></div>
+  </div>
+  <div style="text-align:center;margin-top:2rem">
+    <button class="btn" onclick="showSection('membership')" id="btnRenew" style="display:none">Renew Membership</button>
+    <button class="btn" onclick="showSection('profile')">Edit Profile</button>
+  </div>
+</section>
+ 
+<!-- MEMBERSHIP SECTION -->
+<section id="membership" class="section">
+  <h2 style="text-align:center;color:var(--p);margin-bottom:2rem">Choose Your Plan</h2>
+  <div class="grid" id="memList"></div>
+</section>
+ 
+<!-- PAYMENT SECTION -->
+<section id="payment" class="section">
+  <div class="form-c" style="max-width:600px">
+    <h2 style="text-align:center;color:var(--p);margin-bottom:1rem">Complete Payment</h2>
+    <div style="background:#252525;padding:1rem;border-radius:8px;margin-bottom:1rem">
+      <div class="grid" style="margin:0;grid-template-columns:1fr 1fr;gap:.5rem">
+        <div><label>Member</label><div id="pName">-</div></div>
+        <div><label>Member ID</label><div id="pId">-</div></div>
+        <div><label>Plan</label><div id="pPlan">-</div></div>
+        <div><label>Amount</label><div id="pAmt" style="color:var(--ok);font-weight:bold">-</div></div>
+      </div>
+    </div>
+    <div class="qr"><h3>SCAN & PAY GYM FEE</h3><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=FITZONE-GYM-DEMO" style="margin:1rem 0"><p style="color:#666;font-size:.8rem">UPI: fitzone@paytm (Demo only - no real payment)</p></div>
+    <label>Select Payment Method</label>
+    <div class="pm">
+      <div onclick="selPM('UPI',this)">??<br>UPI</div>
+      <div onclick="selPM('QR Code',this)">??<br>QR</div>
+      <div onclick="selPM('Card',this)">??<br>Card</div>
+      <div onclick="selPM('Cash',this)">??<br>Cash</div>
+    </div>
+    <div class="fg"><label>Payment Method</label><input type="text" id="payMethod" readonly></div>
+    <div class="fg"><label>Transaction ID</label><input type="text" id="payTxn" placeholder="Enter TXN ID"></div>
+    <p style="color:#ffbb33;font-size:.8rem;margin-bottom:1rem">* This is a demo payment system. No real money is processed.</p>
+    <button class="btn" style="width:100%" onclick="processPay()">RECORD DEMO PAYMENT</button>
+    <button class="btn btn-o" style="width:100%;margin-top:.5rem" onclick="showSection('dashboard')">Cancel</button>
+  </div>
+</section>
+ 
+<!-- RECEIPT SECTION -->
+<section id="receipt" class="section">
+  <div class="receipt" id="recContent">
+    <div class="r-head"><h2>FITZONE GYM</h2><p>PAYMENT RECEIPT</p></div>
+    <div class="grid" style="margin:0;grid-template-columns:1fr 1fr;gap:1rem">
+      <div>
+        <div class="r-row"><span>Receipt No:</span><span id="rNum">-</span></div>
+        <div class="r-row"><span>Payment ID:</span><span id="rPayId">-</span></div>
+        <div class="r-row"><span>Member ID:</span><span id="rMemId">-</span></div>
+        <div class="r-row"><span>Name:</span><span id="rName">-</span></div>
+        <div class="r-row"><span>Email:</span><span id="rEmail">-</span></div>
+      </div>
+      <div>
+        <div class="r-row"><span>Plan:</span><span id="rPlan">-</span></div>
+        <div class="r-row"><span>Amount:</span><span id="rAmt">-</span></div>
+        <div class="r-row"><span>Date:</span><span id="rDate">-</span></div>
+        <div class="r-row"><span>Method:</span><span id="rMethod">-</span></div>
+        <div class="r-row"><span>Status:</span><span class="paid">PAID</span></div>
+      </div>
+    </div>
+    <div class="r-row" style="font-size:1.2rem;font-weight:bold;color:var(--p);border-top:3px solid var(--p);margin-top:1rem;padding-top:1rem">
+      <span>Total Paid:</span><span id="rTotal">-</span>
+    </div>
+    <div style="margin-top:1rem">
+      <div class="r-row"><span>Start Date:</span><span id="rStart">-</span></div>
+      <div class="r-row"><span>Expiry Date:</span><span id="rExp">-</span></div>
+    </div>
+    <p style="text-align:center;margin-top:2rem;color:#666;font-size:.8rem">Thank you for choosing FITZONE GYM!</p>
+  </div>
+  <div style="text-align:center;margin-top:1rem">
+    <button class="btn" onclick="window.print()">Print Receipt</button>
+    <button class="btn" onclick="dlReceipt()">Download Receipt</button>
+    <button class="btn btn-o" onclick="showSection('dashboard')">Back to Dashboard</button>
+  </div>
+</section>
+ 
+<!-- MACHINES, CARDIO, WORKOUT -->
+<section id="machines" class="section"><h2 style="text-align:center;color:var(--p);margin-bottom:2rem">Gym Machines</h2><div class="grid" id="machList"></div></section>
+<section id="cardio" class="section"><h2 style="text-align:center;color:var(--p);margin-bottom:2rem">Cardio Equipment</h2><div class="grid" id="cardList"></div></section>
+<section id="workout" class="section"><h2 style="text-align:center;color:var(--p);margin-bottom:2rem">Workout Programs</h2><div class="grid" id="workList"></div></section>
+ 
+<!-- PROFILE SECTION -->
+<section id="profile" class="section">
+  <div class="form-c">
+    <h2 style="text-align:center;color:var(--p);margin-bottom:1rem">Edit Profile</h2>
+    <form id="profForm">
+      <div class="fg"><label>Name</label><input type="text" id="prName" required></div>
+      <div class="fg"><label>Email (Fixed)</label><input type="email" id="prEmail" readonly style="background:#333"></div>
+      <div class="fg"><label>Mobile</label><input type="tel" id="prMobile" required></div>
+      <div class="fg"><label>Address</label><textarea id="prAddress" rows="2" required></textarea></div>
+      <div class="fg"><label>City</label><input type="text" id="prCity" required></div>
+      <div class="fg"><label>Emergency Contact</label><input type="tel" id="prEmerg" required></div>
+      <button type="submit" class="btn" style="width:100%">Save Changes</button>
+    </form>
+  </div>
+</section>
+ 
+<!-- ADMIN SECTION -->
+<section id="admin" class="section">
+  <div id="admLogin" class="form-c">
+    <h2 style="text-align:center;color:var(--p);margin-bottom:1rem">Admin Login</h2>
+    <form id="admForm">
+      <div class="fg"><label>Email</label><input type="email" id="aEmail" required></div>
+      <div class="fg"><label>Password</label><input type="password" id="aPass" required></div>
+      <button type="submit" class="btn" style="width:100%">Login as Admin</button>
+    </form>
+  </div>
+  <div id="admDash" style="display:none">
+    <div class="stats">
+      <div class="stat"><h4>Total Members</h4><div class="v" id="aTot">0</div></div>
+      <div class="stat"><h4>Active</h4><div class="v" id="aAct">0</div></div>
+      <div class="stat"><h4>Paid</h4><div class="v" id="aPaid">0</div></div>
+      <div class="stat"><h4>Revenue</h4><div class="v" id="aRev">?0</div></div>
+    </div>
+    <input type="text" id="aSearch" placeholder="Search name, email, ID, mobile..." onkeyup="searchAdm()" style="margin-bottom:1rem">
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Mobile</th><th>Plan</th><th>Status</th><th>Amt</th><th>Expiry</th></tr></thead><tbody id="aTbody"></tbody></table>
+    </div>
+    <button class="btn" style="margin-top:1rem" onclick="logout()">Logout</button>
+  </div>
+</section>
+ 
+<!-- CONTACT SECTION -->
+<section id="contact" class="section">
+  <h2 style="text-align:center;color:var(--p);margin-bottom:2rem">Contact Us</h2>
+  <div class="grid">
+    <div class="card card-c" style="text-align:center"><h3>?? Address</h3><p>123 Fitness St, Mumbai</p></div>
+    <div class="card card-c" style="text-align:center"><h3>?? Phone</h3><p>+91 98765 43210</p></div>
+    <div class="card card-c" style="text-align:center"><h3>?? Email</h3><p>info@fitzonegym.com</p></div>
+    <div class="card card-c" style="text-align:center"><h3>?? Hours</h3><p>Mon-Sat: 6AM-10PM</p></div>
+  </div>
+  <div class="form-c">
+    <h3 style="margin-bottom:1rem">Send Message</h3>
+    <!-- IMPORTANT: Replace YOUR_FORMSPREE_ID with your actual Formspree form ID -->
+    <form id="paymentNotificationForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+      <input type="hidden" name="_subject" value="New Gym Fee Payment">
+      <div class="fg"><label>Name</label><input type="text" name="name" required></div>
+      <div class="fg"><label>Email</label><input type="email" name="email" required></div>
+      <div class="fg"><label>Message</label><textarea name="message" rows="3" required></textarea></div>
+      <button type="submit" class="btn" style="width:100%">Send Message</button>
+    </form>
+  </div>
+</section>
+ 
+<script>
+'use strict';
+ 
+// FITZONE GYM - browser-only demonstration application.
+// Data is stored in this browser's localStorage; this is not production authentication/payment.
+const STORAGE = { users: 'gymUsers', current: 'currentUser', admin: 'isAdmin', remember: 'remEmail', plan: 'selPlan' };
+const plans = [
+  { name: '1 Month', price: 599, months: 1 },
+  { name: '3 Months', price: 1499, months: 3 },
+  { name: '6 Months', price: 2499, months: 6 },
+  { name: '12 Months', price: 4499, months: 12 }
+];
+const machines = [
+  { name:'Treadmill', target:'Cardio', desc:'Running and walking', image:'photo-1576678927484-cc907957088c' },
+  { name:'Leg Press', target:'Quads and glutes', desc:'Lower-body compound exercise', image:'photo-1534258936925-c48947387e3b' },
+  { name:'Chest Press', target:'Chest', desc:'Build chest strength', image:'photo-1574680096145-d05b474e2155' },
+  { name:'Shoulder Press', target:'Shoulders', desc:'Overhead pressing', image:'photo-1583454110551-21f2fa2afe61' },
+  { name:'Lat Pulldown', target:'Back', desc:'Develop back strength', image:'photo-1598971639058-211a74a96aea' },
+  { name:'Cable Crossover', target:'Chest', desc:'Versatile cable exercise', image:'photo-1571019614242-c5c5dee9f50b' },
+  { name:'Smith Machine', target:'Full body', desc:'Guided barbell training', image:'photo-1534438327276-14e5300c3a48' },
+  { name:'Squat Rack', target:'Legs', desc:'Rack for squat exercises', image:'photo-1574680096145-d05b474e2155' }
+];
+const cardio = [
+  { name:'Treadmill', benefits:'Weight management and heart health', image:'photo-1576678927484-cc907957088c' },
+  { name:'Exercise Bike', benefits:'Leg strength and endurance', image:'photo-1534438327276-14e5300c3a48' },
+  { name:'Elliptical', benefits:'Low-impact full-body cardio', image:'photo-1598971639058-211a74a96aea' },
+  { name:'Stair Climber', benefits:'Glutes and calves', image:'photo-1574680096145-d05b474e2155' },
+  { name:'Rowing Machine', benefits:'Back, arms and core', image:'photo-1517836357463-d25dfeac3438' }
+];
+const workouts = [
+  { name:'Chest', exercises:'Bench Press 4×10\nIncline Press 3×12\nCable Fly 3×15' },
+  { name:'Back', exercises:'Deadlift 4×8\nPull-ups 3×10\nBarbell Row 4×10' },
+  { name:'Shoulders', exercises:'Overhead Press 4×10\nLateral Raise 3×15' },
+  { name:'Arms', exercises:'Barbell Curl 4×10\nTricep Pushdown 4×12' },
+  { name:'Legs', exercises:'Squat 4×10\nLeg Press 4×12\nCalf Raise 4×20' },
+  { name:'Abs', exercises:'Crunches 4×20\nLeg Raises 3×15\nPlank 3×60 sec' }
+];
+ 
+function read(key, fallback) {
+  try { const value = localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); }
+  catch { return fallback; }
+}
+function write(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+function users() { const value = read(STORAGE.users, []); return Array.isArray(value) ? value : []; }
+function currentUser() { return read(STORAGE.current, null); }
+function money(value) { return '?' + Number(value || 0).toLocaleString('en-IN'); }
+function safeText(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function dateISO(date) { const d = new Date(date); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); }
+function displayDate(value) { if (!value) return '-'; const d = new Date(value + (String(value).length === 10 ? 'T00:00:00' : '')); return Number.isNaN(d.getTime()) ? '-' : d.toLocaleDateString('en-IN'); }
+function addMonths(date, months) { const d = new Date(date); const day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+months); const last = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate(); d.setDate(Math.min(day,last)); return d; }
+function notify(message) { alert(message); }
+function setText(id, value) { const el = document.getElementById(id); if (el) el.textContent = value ?? '-'; }
+function showSection(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  if (['dashboard','profile','payment','receipt'].includes(id) && !currentUser()) { notify('Please log in first.'); id = 'login'; }
+  if (id === 'admin' && localStorage.getItem(STORAGE.admin) !== 'true') {
+    document.getElementById('admLogin').style.display = 'block';
+    document.getElementById('admDash').style.display = 'none';
+  }
+  document.querySelectorAll('.section').forEach(section => section.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'dashboard') loadDash(currentUser());
+  if (id === 'profile') loadProf();
+  if (id === 'admin' && localStorage.getItem(STORAGE.admin) === 'true') loadAdm();
+}
+function renderCards() {
+  document.getElementById('memList').innerHTML = plans.map(p => `<div class="card card-c"><h3>${p.name}</h3><div class="price">${money(p.price)}</div><p>Membership access for ${p.months} month(s).</p><button class="btn" style="width:100%" onclick="selPlan('${p.name}',${p.price})">Choose Plan</button></div>`).join('');
+  document.getElementById('machList').innerHTML = machines.map(m => `<div class="card"><img loading="lazy" src="https://images.unsplash.com/${m.image}?auto=format&fit=crop&w=600&q=80" alt="${safeText(m.name)}"><div class="card-c"><h3>${safeText(m.name)}</h3><p>${safeText(m.desc)}</p><small style="color:var(--p)">Target: ${safeText(m.target)}</small></div></div>`).join('');
+  document.getElementById('cardList').innerHTML = cardio.map(c => `<div class="card"><img loading="lazy" src="https://images.unsplash.com/${c.image}?auto=format&fit=crop&w=600&q=80" alt="${safeText(c.name)}"><div class="card-c"><h3>${safeText(c.name)}</h3><small style="color:var(--ok)">Benefits: ${safeText(c.benefits)}</small></div></div>`).join('');
+  document.getElementById('workList').innerHTML = workouts.map(w => `<div class="card card-c"><h3>${safeText(w.name)}</h3><p style="white-space:pre-line">${safeText(w.exercises)}</p></div>`).join('');
+}
+function checkAuth() {
+  const user = currentUser(), admin = localStorage.getItem(STORAGE.admin) === 'true';
+  document.getElementById('navSignup').style.display = user || admin ? 'none' : 'inline';
+  document.getElementById('navLogin').style.display = user || admin ? 'none' : 'inline';
+  document.getElementById('navDashboard').style.display = user ? 'inline' : 'none';
+  document.getElementById('navLogout').style.display = user || admin ? 'inline' : 'none';
+  document.getElementById('navAdmin').style.display = admin ? 'inline' : 'none';
+  if (user) loadDash(user);
+}
+function updateUser(updated) {
+  const list = users();
+  const index = list.findIndex(u => u.memberId === updated.memberId);
+  if (index < 0) throw new Error('Member record was not found.');
+  list[index] = updated; write(STORAGE.users, list); write(STORAGE.current, updated);
+}
+function loadDash(u) {
+  if (!u) return;
+  setText('dName', u.name.split(' ')[0]); setText('dId', u.memberId); setText('dPlan', u.plan || '-');
+  setText('dFull', u.name); setText('dEmail', u.email); setText('dMobile', u.mobile);
+  setText('dPayId', u.paymentId || '-'); setText('dAmt', money(u.amount));
+  setText('dStart', displayDate(u.startDate)); setText('dExp', displayDate(u.expiryDate));
+  const paid = u.paymentStatus === 'PAID';
+  setText('dStat', paid ? 'PAID (DEMO)' : 'PENDING');
+  document.getElementById('dStat').style.color = paid ? 'var(--ok)' : '#ffbb33';
+  const days = u.expiryDate ? Math.ceil((new Date(u.expiryDate+'T23:59:59') - new Date()) / 86400000) : 0;
+  setText('dDays', u.expiryDate ? (days > 0 ? days + ' days' : 'Expired') : '-');
+  const renew = document.getElementById('btnRenew'); renew.style.display = 'inline-block'; renew.textContent = paid ? 'Renew / Change Plan' : 'Pay Membership Fee';
+}
+function loadProf() {
+  const u = currentUser(); if (!u) return;
+  document.getElementById('prName').value = u.name || ''; document.getElementById('prEmail').value = u.email || '';
+  document.getElementById('prMobile').value = u.mobile || ''; document.getElementById('prAddress').value = u.address || '';
+  document.getElementById('prCity').value = u.city || ''; document.getElementById('prEmerg').value = u.emergencyContact || '';
+}
+function selPlan(name, price) {
+  if (!currentUser()) { write(STORAGE.plan, { name, price }); showSection('login'); notify('Please log in or create an account to continue.'); return; }
+  write(STORAGE.plan, { name, price });
+  const u = currentUser(); setText('pName',u.name); setText('pId',u.memberId); setText('pPlan',name); setText('pAmt',money(price));
+  document.getElementById('payMethod').value = ''; document.getElementById('payTxn').value = '';
+  document.querySelectorAll('.pm div').forEach(el => el.classList.remove('sel'));
+  showSection('payment');
+}
+function selPM(method, element) {
+  document.querySelectorAll('.pm div').forEach(el => el.classList.remove('sel'));
+  element.classList.add('sel'); document.getElementById('payMethod').value = method;
+}
+function processPay() {
+  const u = currentUser(), selected = read(STORAGE.plan, null), method = document.getElementById('payMethod').value;
+  if (!u) { notify('Please log in first.'); showSection('login'); return; }
+  if (!selected || !plans.some(p => p.name === selected.name && p.price === Number(selected.price))) { notify('Please select a valid membership plan.'); showSection('membership'); return; }
+  if (!method) { notify('Please select a payment method.'); return; }
+  if (method !== 'Cash' && !document.getElementById('payTxn').value.trim()) { notify('Please enter the demo transaction/reference ID.'); return; }
+  const plan = plans.find(p => p.name === selected.name);
+  const today = new Date(); const expiry = addMonths(today, plan.months);
+  const payId = 'PAY' + Date.now().toString().slice(-9);
+  u.plan = `${plan.name} - ${money(plan.price)}`; u.paymentStatus = 'PAID'; u.paymentId = payId;
+  u.paymentDate = dateISO(today); u.paymentMethod = method; u.transactionRef = document.getElementById('payTxn').value.trim();
+  u.startDate = dateISO(today); u.expiryDate = dateISO(expiry); u.amount = plan.price;
+  try { updateUser(u); } catch (e) { notify(e.message); return; }
+  const receiptNo = 'REC' + Date.now().toString().slice(-9);
+  setText('rNum',receiptNo); setText('rPayId',payId); setText('rMemId',u.memberId); setText('rName',u.name);
+  setText('rEmail',u.email); setText('rPlan',u.plan); setText('rAmt',money(plan.price)); setText('rTotal',money(plan.price));
+  setText('rDate',displayDate(u.paymentDate)); setText('rMethod',method); setText('rStart',displayDate(u.startDate)); setText('rExp',displayDate(u.expiryDate));
+  showSection('receipt');
+  notify('Demo payment recorded in this browser. No real payment was processed or verified.');
+}
+function dlReceipt() {
+  const content = document.getElementById('recContent').outerHTML;
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>FITZONE Receipt</title><style>body{font-family:Arial;padding:24px}.receipt{max-width:700px;margin:auto}.r-row{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #ddd}.r-head{text-align:center;border-bottom:3px solid #2a5298;padding-bottom:12px}.paid{color:green}</style></head><body>${content}</body></html>`;
+  const url = URL.createObjectURL(new Blob([html], {type:'text/html'})); const a = document.createElement('a');
+  a.href = url; a.download = 'FITZONE-Receipt.html'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+function logout() {
+  localStorage.removeItem(STORAGE.current); localStorage.removeItem(STORAGE.admin);
+  document.getElementById('admDash').style.display = 'none'; document.getElementById('admLogin').style.display = 'block';
+  checkAuth(); showSection('home');
+}
+function loadAdm() {
+  const list = users();
+  const paid = list.filter(u => u.paymentStatus === 'PAID');
+  const active = paid.filter(u => u.expiryDate && new Date(u.expiryDate+'T23:59:59') >= new Date());
+  setText('aTot',list.length); setText('aAct',active.length); setText('aPaid',paid.length);
+  setText('aRev',money(paid.reduce((sum,u) => sum + Number(u.amount || 0),0)));
+  const tbody = document.getElementById('aTbody'); tbody.innerHTML = '';
+  list.forEach(u => {
+    const tr = document.createElement('tr');
+    [u.memberId,u.name,u.email,u.mobile,u.plan || '-',u.paymentStatus || 'PENDING',money(u.amount),displayDate(u.expiryDate)].forEach((value,i) => {
+      const td = document.createElement('td'); td.textContent = value;
+      if (i === 5) td.className = value === 'PAID' ? 'paid' : 'pend'; tr.appendChild(td);
+    }); tbody.appendChild(tr);
+  });
+  searchAdm();
+}
+function searchAdm() {
+  const q = (document.getElementById('aSearch').value || '').toLowerCase();
+  document.querySelectorAll('#aTbody tr').forEach(row => row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none');
+}
+ 
+// Signup
+ document.getElementById('signupForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+  const value = id => document.getElementById(id).value.trim();
+  const name=value('sName'), email=value('sEmail').toLowerCase(), mobile=value('sMobile'), dob=value('sDob'), gender=value('sGender'), address=value('sAddress'), city=value('sCity'), password=document.getElementById('sPass').value, confirm=document.getElementById('sCPass').value, emergency=value('sEmerg'), planValue=value('sPlan');
+  ['eEmail','eMobile','ePass','eCPass'].forEach(id => setText(id,''));
+  let invalid = false;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setText('eEmail','Enter a valid email address.'); invalid=true; }
+  if (!/^\d{10}$/.test(mobile)) { setText('eMobile','Enter a valid 10-digit mobile number.'); invalid=true; }
+  if (!/^\d{10}$/.test(emergency)) { notify('Enter a valid 10-digit emergency contact number.'); invalid=true; }
+  if (password.length < 8) { setText('ePass','Password must contain at least 8 characters.'); invalid=true; }
+  if (password !== confirm) { setText('eCPass','Passwords do not match.'); invalid=true; }
+  if (new Date(dob) >= new Date()) { notify('Date of birth must be in the past.'); invalid=true; }
+  if (invalid) return;
+  const list = users(); if (list.some(u => u.email.toLowerCase() === email)) { setText('eEmail','This email is already registered.'); return; }
+  const chosen = plans.find(p => `${p.name} - ${money(p.price)}` === planValue);
+  const member = { memberId:'FZ'+Date.now().toString().slice(-8), name,email,mobile,dob,gender,address,city,password,emergencyContact:emergency,plan:chosen ? `${chosen.name} - ${money(chosen.price)}` : '',paymentStatus:'PENDING',paymentId:'',paymentDate:'',paymentMethod:'',startDate:'',expiryDate:'',amount:0 };
+  list.push(member); write(STORAGE.users,list); write(STORAGE.plan, chosen ? {name:chosen.name,price:chosen.price} : null);
+  document.getElementById('sOk').style.display='block'; this.reset();
+  setTimeout(() => { document.getElementById('sOk').style.display='none'; document.getElementById('lEmail').value=email; showSection('login'); },1200);
+});
+ 
+// Login
+ document.getElementById('loginForm').addEventListener('submit', function(event) {
+  event.preventDefault(); const email=document.getElementById('lEmail').value.trim().toLowerCase(), password=document.getElementById('lPass').value;
+  if (email==='admin@fitzone.com' && password==='admin123') {
+    localStorage.setItem(STORAGE.admin,'true'); localStorage.removeItem(STORAGE.current);
+    document.getElementById('admDash').style.display='block'; document.getElementById('admLogin').style.display='none'; checkAuth(); showSection('admin'); return;
+  }
+  const user=users().find(u => u.email.toLowerCase()===email && u.password===password);
+  if (!user) { setText('lErr','Invalid email or password.'); return; }
+  write(STORAGE.current,user); localStorage.removeItem(STORAGE.admin);
+  if (document.getElementById('lRem').checked) localStorage.setItem(STORAGE.remember,email); else localStorage.removeItem(STORAGE.remember);
+  setText('lErr',''); checkAuth();
+  const selected=read(STORAGE.plan,null);
+  if (user.paymentStatus!=='PAID' && selected && plans.some(p=>p.name===selected.name && p.price===Number(selected.price))) selPlan(selected.name,selected.price);
+  else showSection('dashboard');
+});
+ 
+// Profile update
+ document.getElementById('profForm').addEventListener('submit', function(event) {
+  event.preventDefault(); const u=currentUser(); if(!u) return;
+  const mobile=document.getElementById('prMobile').value.trim(), emergency=document.getElementById('prEmerg').value.trim();
+  if(!/^\d{10}$/.test(mobile) || !/^\d{10}$/.test(emergency)) { notify('Mobile and emergency contact must be 10 digits.'); return; }
+  u.name=document.getElementById('prName').value.trim(); u.mobile=mobile; u.address=document.getElementById('prAddress').value.trim(); u.city=document.getElementById('prCity').value.trim(); u.emergencyContact=emergency;
+  try { updateUser(u); loadDash(u); notify('Profile updated successfully.'); showSection('dashboard'); } catch(e) { notify(e.message); }
+});
+ 
+// Admin login form
+ document.getElementById('admForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+  if(document.getElementById('aEmail').value.trim().toLowerCase()==='admin@fitzone.com' && document.getElementById('aPass').value==='admin123') {
+    localStorage.setItem(STORAGE.admin,'true'); localStorage.removeItem(STORAGE.current);
+    document.getElementById('admDash').style.display='block'; document.getElementById('admLogin').style.display='none'; checkAuth(); loadAdm();
+  } else notify('Invalid admin credentials.');
+});
+ 
+// Contact form: the original Formspree URL is a placeholder, so avoid a misleading submission.
+ document.getElementById('paymentNotificationForm').addEventListener('submit', function(event) {
+  if (this.action.includes('YOUR_FORMSPREE_ID')) { event.preventDefault(); notify('Contact form is not connected yet. Create a Formspree form and replace YOUR_FORMSPREE_ID in the form action.'); }
+});
+ 
+document.addEventListener('DOMContentLoaded', () => {
+  renderCards();
+  const remembered=localStorage.getItem(STORAGE.remember);
+  if(remembered) { document.getElementById('lEmail').value=remembered; document.getElementById('lRem').checked=true; }
+  const user=currentUser(); if(user && !users().some(u=>u.memberId===user.memberId)) localStorage.removeItem(STORAGE.current);
+  checkAuth();
+  if(localStorage.getItem(STORAGE.admin)==='true') { document.getElementById('admDash').style.display='block'; document.getElementById('admLogin').style.display='none'; }
+});
+</script>
+</body>
+</html>
